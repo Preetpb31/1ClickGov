@@ -1,0 +1,7 @@
+# robots.txt for OneClickGov
+User-agent: *
+Disallow: /admin
+Disallow: /checkout
+Disallow: /vault
+
+Sitemap: https://oneclickgov.com/sitemap.xml

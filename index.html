@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1ClickJob | AI Government Job Application Platform</title>
+  
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Prepare and auto-fill government job applications securely. Auto-resize photos, OCR documents, check errors, and track status.">
+  <meta name="keywords" content="government jobs, auto-fill, sarkari result, upsc, ssc, banking, document vault, OCR, form filling helper">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  
+  <!-- Fonts & Stylesheet -->
+  <link rel="stylesheet" href="./src/css/style.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container">
+      <div class="announcement-slider">
+        <div class="announcement-slide active">🔒 End-to-End Encryption: Your sensitive documents and numbers are stored securely</div>
+        <div class="announcement-slide">🛡️ 100% Compliant: We NEVER bypass CAPTCHAs, OTPs, or biometric security</div>
+        <div class="announcement-slide">⚡ Auto-resize passport photos and signatures to match portal regulations instantly</div>
+        <div class="announcement-slide">🤖 OCR Reader: Extract profile data from Aadhaar and PAN cards automatically</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container flex-between">
+      <!-- Logo -->
+      <a href="#dashboard" class="logo">
+        <svg class="gov-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 8px; color: var(--secondary); vertical-align: middle; display: inline-block;">
+          <path d="M3 22V11l9-7 9 7v11" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M6 22V11M10 22V11M14 22V11M18 22V11" stroke-linecap="round"></path>
+          <path d="M2 22h20" stroke-linecap="round"></path>
+          <circle cx="12" cy="7" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span>1ClickJob</span><span class="logo-dot"></span>
+      </a>
+
+      <!-- Navigation -->
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="#profile" class="nav-link">My Profile</a></li>
+          <li class="nav-item"><a href="#dashboard" class="nav-link">Dashboard</a></li>
+          <li class="nav-item"><a href="#jobs" class="nav-link">Find Jobs</a></li>
+          <li class="nav-item"><a href="#vault" class="nav-link">Document Vault</a></li>
+          <li class="nav-item"><a href="#tracker" class="nav-link">Tracker</a></li>
+          <li class="nav-item"><a href="#admin" class="nav-link" id="nav-admin">Admin Panel</a></li>
+          <li class="nav-item"><a href="#pricing" class="nav-link">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Account / User Button -->
+        <button id="auth-action-btn" class="btn btn-outline btn-sm">
+          <span>Sign In</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="action-btn" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        
+        <!-- Notifications Trigger -->
+        <button id="notif-trigger" class="action-btn" aria-label="Notifications" title="Alerts Center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span class="badge-count" id="notif-count">3</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main id="app-content">
+    <!-- Templates are injected here by main.js -->
+  </main>
+
+  <!-- Notifications Drawer Overlay -->
+  <div class="drawer-overlay" id="notif-overlay">
+    <div class="drawer">
+      <div class="drawer-header flex-between">
+        <h2>Alerts &amp; Notifications</h2>
+        <button class="drawer-close" id="notif-close">&times;</button>
+      </div>
+      <div class="drawer-content" id="notif-list">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentication Modal (Sign In / Register / 2FA) -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="auth-close">&times;</button>
+      <div id="auth-modal-body">
+        <!-- Rendered dynamically (Login forms / 2FA verification code input) -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Subscription Plan Checkout Modal -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="checkout-close">&times;</button>
+      <div class="text-center">
+        <span style="font-size: 40px;">💎</span>
+        <h2 class="mt-2" id="checkout-plan-title">Upgrade to Pro</h2>
+        <p class="mt-1" style="color: var(--text-muted);">Confirm your subscription. Access automated file scaling, OCR, and custom recommendations.</p>
+        
+        <form class="checkout-form mt-3" id="payment-submit-form">
+          <div class="form-group mb-2">
+            <label style="text-align: left; display: block; font-size: 12px; margin-bottom: 4px;">Cardholder Name</label>
+            <input type="text" placeholder="Aditya Sharma" required>
+          </div>
+          <div class="form-group mb-2">
+            <label style="text-align: left; display: block; font-size: 12px; margin-bottom: 4px;">Card Number</label>
+            <input type="text" placeholder="4111 2222 3333 4444" required pattern="\d{16}" title="16 digit card number">
+          </div>
+          <div class="flex-between gap-2 mb-2">
+            <div class="form-group" style="flex:1;">
+              <label style="text-align: left; display: block; font-size: 12px; margin-bottom: 4px;">Expiry</label>
+              <input type="text" placeholder="12/28" required>
+            </div>
+            <div class="form-group" style="flex:1;">
+              <label style="text-align: left; display: block; font-size: 12px; margin-bottom: 4px;">CVV</label>
+              <input type="password" placeholder="***" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block mt-3" id="pay-now-btn">Pay &amp; Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy / GDPR Settings Modal -->
+  <div class="modal-overlay" id="privacy-modal">
+    <div class="modal-content" style="max-width: 500px;">
+      <button class="modal-close" id="privacy-close">&times;</button>
+      <h2>GDPR &amp; Privacy Controls</h2>
+      <p class="mt-1" style="color: var(--text-muted); font-size: 13px;">Manage your personal records, data encryptions, and consent logs.</p>
+      
+      <div class="privacy-settings-box mt-3">
+        <div class="flex-between mb-2">
+          <div>
+            <h5 style="font-size: 14px;">End-to-End Vault Encryption</h5>
+            <p style="font-size: 11px; color: var(--text-muted);">Decrypt files only in your browser using a custom security key.</p>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="privacy-encryption" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <div class="flex-between mb-2">
+          <div>
+            <h5 style="font-size: 14px;">Auto-Purge Forms Data</h5>
+            <p style="font-size: 11px; color: var(--text-muted);">Delete filled information cache within 1 hour of portal logout.</p>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="privacy-purge" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;">
+        <h4 style="font-size: 13px; margin-bottom: 8px;">Personal Records Portability</h4>
+        <div class="flex-between gap-1 mb-3">
+          <button class="btn btn-outline btn-sm" id="btn-export-data">Export Profile (JSON)</button>
+          <button class="btn btn-danger btn-sm" id="btn-delete-data">Delete Profile &amp; Documents</button>
+        </div>
+        <h4 style="font-size: 13px; margin-bottom: 8px;">Form Fill Access Audit Log</h4>
+        <div class="audit-log-container" id="audit-log">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Re-Check Application Details Modal -->
+  <div class="modal-overlay" id="recheck-modal">
+    <div class="modal-content" style="max-width: 600px;">
+      <button class="modal-close" id="recheck-close">&times;</button>
+      <div style="text-align:center; margin-bottom:15px;">
+        <span style="font-size: 32px;">🔍</span>
+        <h3 class="mt-1" style="font-size:20px; color:white;">Re-Check Application Details</h3>
+        <p style="color:var(--text-muted); font-size:12px;">Please review all auto-filled coordinates before signing with OTP.</p>
+      </div>
+
+      <div style="max-height: 300px; overflow-y:auto; background:rgba(0,0,0,0.25); border:1px solid var(--border); border-radius:4px; padding:16px; font-size:13px; margin-bottom:20px;" id="recheck-details-body">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.25); color:#FDE047; padding:10px; border-radius:4px; font-size:11px; margin-bottom:20px; line-height:1.4; text-align:left;">
+        ⚠️ <strong>Important Notice:</strong> Once OTP is validated and transmitted, details cannot be modified. Ensure spelling matches your Class 10th certificate.
+      </div>
+
+      <div class="flex-between gap-2">
+        <button class="btn btn-outline" id="btn-recheck-cancel" style="flex:1;">✏️ Edit Details</button>
+        <button class="btn btn-primary" id="btn-recheck-confirm-otp" style="flex:1;">Request Mobile OTP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTP Verification Modal -->
+  <div class="modal-overlay" id="otp-modal">
+    <div class="modal-content" style="max-width: 420px; text-align:center;">
+      <button class="modal-close" id="otp-close">&times;</button>
+      <span style="font-size: 40px; display:block; margin-bottom:10px;">🔒</span>
+      <h3 style="font-size:18px; color:white;">Enter Verification OTP Code</h3>
+      <p style="color:var(--text-muted); font-size:12px; margin-top:4px;">We've sent a 6-digit verification code to your registered mobile number: <strong>+91 ******6728</strong></p>
+
+      <div class="form-group mt-3" style="max-width: 200px; margin: 15px auto;">
+        <input type="text" id="verification-otp-input" class="text-center font-bold tracking-widest" placeholder="######" maxlength="6" style="font-size:24px; letter-spacing:4px; font-weight:700; background:rgba(0,0,0,0.2); border:1px solid var(--border); color:white; border-radius:4px; width:100%; padding:8px 0;">
+        <div style="font-size:11px; color:var(--primary); margin-top:8px; cursor:pointer;" id="btn-resend-otp">Resend OTP Code</div>
+      </div>
+
+      <div style="color:var(--text-muted); font-size:11px; margin-bottom:20px;" id="otp-status-msg">
+        For testing, enter default code: <strong style="color:var(--success);">123456</strong>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btn-submit-otp-verify">Verify &amp; Submit Application</button>
+    </div>
+  </div>
+
+  <!-- DigiLocker Sync Modal -->
+  <div class="modal-overlay" id="digilocker-modal">
+    <div class="modal-content" style="max-width: 420px; text-align:center;">
+      <button class="modal-close" id="digilocker-close">&times;</button>
+      <div style="margin-bottom:15px;">
+        <span style="font-size:40px;">📂</span>
+        <h3 style="font-size:18px; color:white; margin-top:10px; font-weight:800; letter-spacing:-0.5px;">DigiLocker Security Gateway</h3>
+        <p style="color:var(--text-muted); font-size:11px; margin-top:4px;">Fetch government-verified credentials securely.</p>
+      </div>
+
+      <form id="digilocker-submit-form" style="text-align:left;">
+        <div class="form-group mb-2">
+          <label style="font-size:11px; color:var(--text-muted);">Aadhaar or Mobile Number</label>
+          <input type="text" id="digi-user-id" placeholder="12-digit Aadhaar / 10-digit Mobile" required style="background:rgba(0,0,0,0.2); border:1px solid var(--border); color:white;">
+        </div>
+        <div class="form-group mb-3">
+          <label style="font-size:11px; color:var(--text-muted);">6-Digit Security PIN</label>
+          <input type="password" id="digi-pin" placeholder="******" maxlength="6" required style="background:rgba(0,0,0,0.2); border:1px solid var(--border); color:white; font-size:16px; letter-spacing:4px; text-align:center;">
+          <div style="font-size:10px; color:var(--text-muted); text-align:right; margin-top:4px;">Enter PIN code (default: <strong style="color:var(--success);">123456</strong>)</div>
+        </div>
+
+        <div id="digi-loader" style="display:none; text-align:center; padding:15px 0;">
+          <div style="display:inline-block; border:3px solid var(--border); border-top-color:var(--primary); border-radius:50%; width:24px; height:24px; animation:spin 1s infinite linear;"></div>
+          <p style="font-size:11px; color:var(--primary); font-weight:600; margin-top:6px;">Connecting to National Depository servers...</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btn-digi-submit" style="background:#0284c7;">Sign In &amp; Synchronize</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Contact & Newsletter Section -->
+  <section class="newsletter-section">
+    <!-- Motion Graphics Elements -->
+    <div class="bg-grid-glow"></div>
+    <div class="newsletter-blob" style="top: -10%; left: -10%;"></div>
+    <div class="newsletter-blob" style="bottom: -20%; right: -10%; animation-delay: -5s; background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);"></div>
+
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; position:relative; z-index:2;">
+      <!-- Newsletter Card -->
+      <div class="newsletter-card" style="flex:1.2; min-width:280px;">
+        <h3 style="font-size:22px; margin-bottom:12px; font-weight:800; letter-spacing:-0.5px;">Subscribe to Job Alerts</h3>
+        <p style="color:var(--text-muted); font-size:13px; margin-bottom:20px; max-width:420px; line-height:1.5;">Get real-time updates regarding new government job openings, admit cards release, and result publications directly to your inbox.</p>
+        <form id="newsletter-form" style="display:flex; gap:8px; max-width:400px; margin-bottom:0;">
+          <input type="email" id="newsletter-email" class="input-glow" placeholder="Enter your email" required style="margin-bottom:0; flex:1;">
+          <button type="submit" class="btn btn-primary" style="padding:10px 20px; font-weight:700;">Subscribe</button>
+        </form>
+        <div id="newsletter-toast" style="color:var(--success); font-size:12px; margin-top:8px; display:none; font-weight:600;">✓ Subscribed successfully!</div>
+      </div>
+      
+      <!-- Quick Contact Form -->
+      <div class="contact-card" style="flex:1; min-width:280px; max-width:480px;">
+        <h3 style="font-size:22px; margin-bottom:12px; font-weight:800; letter-spacing:-0.5px;">Get in Touch</h3>
+        <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">Have questions about secure auto-filling? Send us a quick note.</p>
+        <form id="footer-contact-form">
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input type="text" id="contact-name" class="input-glow" placeholder="Name" required style="margin-bottom:0; width:50%;">
+            <input type="email" id="contact-email" class="input-glow" placeholder="Email" required style="margin-bottom:0; width:50%;">
+          </div>
+          <textarea id="contact-message" class="input-glow" placeholder="Your Message" rows="3" required style="margin-bottom:12px; width:100%; font-family:var(--font-body);"></textarea>
+          <button type="submit" class="btn btn-outline btn-block btn-sm" style="border-color:var(--border); color:var(--text); font-weight:700; width:100%;">Send Message</button>
+        </form>
+        <div id="contact-toast" style="color:var(--success); font-size:12px; margin-top:8px; display:none; font-weight:600;">✓ Message sent! We'll reply within 24 hours.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container flex-between">
+      <div class="footer-brand">
+        <span class="logo" style="color: white;">
+          <svg class="gov-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 8px; color: var(--secondary); vertical-align: middle; display: inline-block;">
+            <path d="M3 22V11l9-7 9 7v11" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M6 22V11M10 22V11M14 22V11M18 22V11" stroke-linecap="round"></path>
+            <path d="M2 22h20" stroke-linecap="round"></path>
+            <circle cx="12" cy="7" r="1.5" fill="currentColor"></circle>
+          </svg>
+          1ClickJob<span class="logo-dot"></span>
+        </span>
+        <p style="font-size:11px; color:var(--text-muted); margin-top:6px; max-width:600px; line-height:1.4;">
+          🛡️ <strong>Data Safety Guarantee:</strong> All profile credentials, identity numbers, and document uploads are encrypted end-to-end with 256-bit AES protocol. We do not sell or share any information with third parties or government portals. Forms are auto-filled locally under your direct consent.
+        </p>
+      </div>
+      <div class="footer-links flex-center gap-3">
+        <a href="#contact-us" style="font-weight:600;">📞 Contact Us</a>
+        <a href="#privacy" id="footer-privacy-trigger">Privacy &amp; GDPR Control</a>
+        <a href="#pricing">Upgrade Plan</a>
+        <a href="#jobs">Browse Exams</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Files -->
+  <script src="./src/data/jobs.js"></script>
+  <script src="./src/components/pages.js"></script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
